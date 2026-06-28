@@ -207,7 +207,7 @@ export function Subscriptions() {
                       className={cn(
                         "inline-flex rounded-full px-2 py-0.5 text-xs font-medium",
                         item.status === "active"
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-agro-100 text-agro-800"
                           : "bg-slate-200 text-slate-700",
                       )}
                     >

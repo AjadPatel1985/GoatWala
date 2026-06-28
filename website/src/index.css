@@ -4,7 +4,8 @@
 
 @layer base {
   body {
-    @apply m-0 min-w-0 overflow-x-hidden bg-[#f8f7f2] text-slate-800 antialiased;
+    @apply m-0 min-w-0 overflow-x-hidden text-slate-800 antialiased;
+    background-color: theme("colors.cream.DEFAULT");
     font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
 }
@@ -14,16 +15,16 @@
   .blog-detail-content pre,
   .blog-detail-content pre.ql-code-block,
   .blog-detail-content pre.ql-syntax {
-    @apply my-4 overflow-x-auto rounded-lg border border-slate-700 bg-slate-900 p-4 font-mono text-[13px] leading-relaxed text-slate-100 shadow-inner;
+    @apply my-4 overflow-x-auto rounded-lg border border-brand-800 bg-brand-950 p-4 font-mono text-[13px] leading-relaxed text-slate-100 shadow-inner;
   }
   .blog-detail-content pre code {
     @apply border-0 bg-transparent p-0 text-inherit;
   }
   .blog-detail-content :not(pre) > code {
-    @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800;
+    @apply rounded bg-brand-50 px-1.5 py-0.5 font-mono text-[0.9em] text-brand-900;
   }
   .blog-detail-content blockquote {
-    @apply my-4 border-l-4 border-emerald-600/60 bg-emerald-50/50 py-1 pl-4 pr-2 text-slate-700 italic;
+    @apply my-4 border-l-4 border-gold-500/60 bg-brand-50/80 py-1 pl-4 pr-2 text-slate-700 italic;
   }
   .blog-detail-content h2 {
     @apply mt-8 scroll-mt-20 text-xl font-semibold text-slate-900;
@@ -35,7 +36,7 @@
     @apply my-3 text-slate-700;
   }
   .blog-detail-content a {
-    @apply font-medium text-emerald-700 underline-offset-2 hover:text-emerald-800 hover:underline;
+    @apply font-medium text-brand-700 underline-offset-2 hover:text-brand-800 hover:underline;
   }
   .blog-detail-content ul {
     @apply my-3 list-disc pl-6 text-slate-700;

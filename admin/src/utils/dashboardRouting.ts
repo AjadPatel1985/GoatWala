@@ -1,12 +1,16 @@
+import { isPanelRole, normalizeRole, type UserRole } from "@/constants/roles";
+
 type MaybeUser = Record<string, unknown> | null | undefined;
 
-/** Only the admin dashboard route exists in this app; other roles fall back here. */
-export type DashboardRole = "admin";
+/** Panel roles share the same dashboard entry point. */
+export type DashboardRole = Extract<UserRole, "admin" | "farm_owner" | "farm_staff">;
 
 const DEFAULT_DASHBOARD_PATH = "/dashboard/admin";
 
 const ROLE_DASHBOARD_PATHS: Record<DashboardRole, string> = {
   admin: DEFAULT_DASHBOARD_PATH,
+  farm_owner: DEFAULT_DASHBOARD_PATH,
+  farm_staff: DEFAULT_DASHBOARD_PATH,
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -14,15 +18,15 @@ function asRecord(value: unknown): Record<string, unknown> | null {
   return value as Record<string, unknown>;
 }
 
-function readRoleFromRecord(record: Record<string, unknown> | null): string | null {
+function readRoleFromRecord(record: Record<string, unknown> | null): UserRole | null {
   if (!record) return null;
   const rawRole = record.activeRoleName ?? record.roleName ?? record.role;
   if (typeof rawRole !== "string") return null;
-  const normalized = rawRole.trim().toLowerCase();
-  return normalized.length ? normalized : null;
+  const normalized = normalizeRole(rawRole);
+  return normalized;
 }
 
-export function getRoleFromUser(user: MaybeUser): string | null {
+export function getRoleFromUser(user: MaybeUser): UserRole | null {
   const direct = readRoleFromRecord(asRecord(user));
   if (direct) return direct;
 
@@ -32,7 +36,7 @@ export function getRoleFromUser(user: MaybeUser): string | null {
   return null;
 }
 
-export function getRoleFromStorage(): string | null {
+export function getRoleFromStorage(): UserRole | null {
   try {
     const raw = localStorage.getItem("authUser");
     if (!raw) return null;
@@ -43,8 +47,15 @@ export function getRoleFromStorage(): string | null {
   }
 }
 
+export function canAccessPanelFromUser(user: MaybeUser): boolean {
+  return isPanelRole(getRoleFromUser(user));
+}
+
 export function getDashboardRouteByRole(role: string | null | undefined): string {
-  const normalized = (role ?? "").trim().toLowerCase();
+  const normalized = normalizeRole(role);
+  if (!normalized || !isPanelRole(normalized)) {
+    return "/login";
+  }
   const path = ROLE_DASHBOARD_PATHS[normalized as DashboardRole];
   return path ?? DEFAULT_DASHBOARD_PATH;
 }

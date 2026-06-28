@@ -328,7 +328,7 @@ export function BlogEditorPage() {
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
                     onChange={onPickCoverImage}
-                    className="block w-full min-w-0 cursor-pointer text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-emerald-700 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white file:shadow-sm file:transition hover:file:bg-emerald-800"
+                    className="block w-full min-w-0 cursor-pointer text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-agro-700 file:px-4 file:py-2.5 file:text-sm file:font-semibold file:text-white file:shadow-sm file:transition hover:file:bg-agro-800"
                   />
                   {coverPreview ? (
                     <div className="flex flex-wrap items-start gap-4 rounded-xl border border-slate-200/80 bg-white p-3">

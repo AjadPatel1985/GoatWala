@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const projectName =
-    String(env.VITE_PROJECT_NAME || env.PROJECT_NAME || "").trim() || "DeepaHerbal";
+    String(env.VITE_PROJECT_NAME || env.PROJECT_NAME || "").trim() || "GoatWala Agro";
 
   return {
     plugins: [react()],

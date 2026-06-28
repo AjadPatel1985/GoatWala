@@ -99,7 +99,7 @@ function formatPaymentMethodLabel(method?: string): string {
 
 function orderDetailStatusPillClass(status?: string): string {
   const s = String(status || "").trim().toLowerCase();
-  if (s === "delivered") return "bg-emerald-100 text-emerald-900 ring-emerald-200/80";
+  if (s === "delivered") return "bg-brand-100 text-brand-900 ring-brand-200/80";
   if (s === "cancelled") return "bg-red-50 text-red-800 ring-red-200/70";
   if (s === "shipped" || s === "packed") return "bg-sky-50 text-sky-900 ring-sky-200/80";
   if (s === "confirmed") return "bg-violet-50 text-violet-900 ring-violet-200/70";
@@ -110,7 +110,7 @@ function paymentDetailPillClass(status?: string): string {
   const s = String(status || "").trim().toLowerCase();
   if (s === "paid") return "bg-teal-100 text-teal-900 ring-teal-200/80";
   if (s === "failed") return "bg-rose-50 text-rose-800 ring-rose-200/70";
-  if (s === "refunded") return "bg-amber-50 text-amber-900 ring-amber-200/70";
+  if (s === "refunded") return "bg-gold-50 text-gold-900 ring-gold-200/70";
   if (s === "pending" || s === "unpaid") return "bg-sky-50 text-sky-900 ring-sky-200/80";
   return "bg-slate-100 text-slate-700 ring-slate-200/80";
 }
@@ -126,7 +126,7 @@ function Stars({ value }: { value: number }) {
   return (
     <span className="inline-flex items-center gap-0.5" aria-label={`${clamped} star rating`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <span key={n} className={n <= clamped ? "text-amber-500" : "text-slate-300"}>
+        <span key={n} className={n <= clamped ? "text-gold-500" : "text-slate-300"}>
           ★
         </span>
       ))}
@@ -155,9 +155,9 @@ const STATUS_CHIPS: { id: StatusFilter; label: string }[] = [
 
 /** Order card action buttons — primary / secondary / tertiary hierarchy */
 const orderCardBtnPrimary =
-  "inline-flex min-h-[2.25rem] items-center justify-center rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white shadow-sm shadow-emerald-900/15 transition hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 active:scale-[0.98] sm:min-h-[2.5rem] sm:text-sm";
+  "inline-flex min-h-[2.25rem] items-center justify-center rounded-lg bg-gold-500 px-3.5 py-2 text-xs font-semibold shadow-sm shadow-brand-900/15 transition hover:bg-gold-600 text-brand-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:scale-[0.98] sm:min-h-[2.5rem] sm:text-sm";
 const orderCardBtnSecondary =
-  "inline-flex min-h-[2.25rem] items-center justify-center rounded-lg border border-emerald-200 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 shadow-sm shadow-emerald-900/5 transition hover:border-emerald-300 hover:bg-emerald-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/35 focus-visible:ring-offset-2 active:scale-[0.98] sm:min-h-[2.5rem] sm:text-sm";
+  "inline-flex min-h-[2.25rem] items-center justify-center rounded-lg border border-brand-200 bg-white px-3.5 py-2 text-xs font-semibold text-brand-900 shadow-sm shadow-brand-900/5 transition hover:border-brand-300 hover:bg-brand-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/35 focus-visible:ring-offset-2 active:scale-[0.98] sm:min-h-[2.5rem] sm:text-sm";
 const orderCardBtnTertiary =
   "inline-flex min-h-[2.25rem] items-center justify-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400/35 focus-visible:ring-offset-2 active:scale-[0.98] sm:min-h-[2.5rem] sm:text-sm";
 
@@ -317,7 +317,7 @@ export function OrdersPage() {
               onClick={() => setStatusFilter(chip.id)}
               className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
                 statusFilter === chip.id
-                  ? "border-emerald-600 bg-emerald-50 text-emerald-900"
+                  ? "border-brand-600 bg-brand-50 text-brand-900"
                   : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >
@@ -340,7 +340,7 @@ export function OrdersPage() {
             value={orderSearch}
             onChange={(e) => setOrderSearch(e.target.value)}
             placeholder="Order no. or ID"
-            className="w-full min-w-0 rounded-md border border-slate-200 bg-white py-1.5 pl-7 pr-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500/30"
+            className="w-full min-w-0 rounded-md border border-slate-200 bg-white py-1.5 pl-7 pr-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500/30"
           />
         </div>
       </div>
@@ -418,7 +418,7 @@ export function OrdersPage() {
 
               {Number(order.discountAmount) > 0 ? (
                 <div className="mt-2 min-w-0">
-                  <p className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900 ring-1 ring-emerald-200/80">
+                  <p className="inline-flex min-w-0 max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-900 ring-1 ring-brand-200/80">
                     <span className="shrink-0">Coupon</span>
                     <span className="truncate font-semibold" title={String(order.couponCode || "").trim() || undefined}>
                       {String(order.couponCode || "").trim() || "—"}
@@ -548,7 +548,7 @@ export function OrdersPage() {
                       onClick={() => setPage(item)}
                       className={`min-h-9 min-w-9 rounded-lg px-3 text-sm font-medium transition-colors ${
                         page === item
-                          ? "bg-emerald-700 text-white"
+                          ? "bg-brand-900 text-white"
                           : "border border-transparent text-slate-700 hover:bg-slate-100"
                       }`}
                     >
@@ -593,7 +593,7 @@ export function OrdersPage() {
             aria-labelledby="order-detail-title"
             className="relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-900/20 sm:max-h-[min(90vh,880px)] sm:rounded-2xl"
           >
-            <div className="shrink-0 border-b border-emerald-100/80 bg-gradient-to-br from-emerald-50 via-white to-slate-50 px-4 py-5 sm:px-8 sm:py-6">
+            <div className="shrink-0 border-b border-brand-100/80 bg-gradient-to-br from-brand-50 via-white to-slate-50 px-4 py-5 sm:px-8 sm:py-6">
               <div className="flex min-w-0 items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 id="order-detail-title" className="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
@@ -602,7 +602,7 @@ export function OrdersPage() {
                   {detailData || headerOrderPreview ? (
                     <div className="mt-3 flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
                       <span className="inline-flex min-w-0 items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-slate-200/80">
-                        <Package className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden />
+                        <Package className="h-4 w-4 shrink-0 text-brand-700" aria-hidden />
                         <span className="truncate">
                           {detailData?.orderNumber ?? headerOrderPreview?.orderNumber ?? "—"}
                         </span>
@@ -619,7 +619,7 @@ export function OrdersPage() {
                 <button
                   type="button"
                   onClick={() => setDetailOrderId(null)}
-                  className="shrink-0 rounded-full p-2 text-slate-500 transition-colors hover:bg-white/80 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  className="shrink-0 rounded-full p-2 text-slate-500 transition-colors hover:bg-white/80 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
                   aria-label="Close"
                 >
                   <X className="h-5 w-5" />
@@ -630,7 +630,7 @@ export function OrdersPage() {
             <div className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-7">
               {detailLoading ? (
                 <div className="flex flex-col items-center justify-center gap-3 py-16 text-slate-600">
-                  <span className="h-9 w-9 animate-spin rounded-full border-2 border-emerald-200 border-t-emerald-600" />
+                  <span className="h-9 w-9 animate-spin rounded-full border-2 border-brand-200 border-t-brand-600" />
                   <p className="text-sm">Loading order…</p>
                 </div>
               ) : null}
@@ -644,7 +644,7 @@ export function OrdersPage() {
                   <div className="grid gap-5 lg:grid-cols-12 lg:gap-6">
                     <section className="min-w-0 lg:col-span-7">
                       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                        <MapPin className="h-4 w-4 text-emerald-600" aria-hidden />
+                        <MapPin className="h-4 w-4 text-brand-600" aria-hidden />
                         Ship to
                       </div>
                       <div className="mt-2 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 sm:p-5">
@@ -732,8 +732,8 @@ export function OrdersPage() {
                     </section>
                   ) : null}
 
-                  <section className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/90 via-white to-slate-50/80 p-5 sm:p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-emerald-900/80">Order total</h3>
+                  <section className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50/90 via-white to-slate-50/80 p-5 sm:p-6">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-900/80">Order total</h3>
                     <dl className="mt-4 space-y-2 text-sm">
                       <div className="flex justify-between gap-4 text-slate-600">
                         <dt>Subtotal</dt>
@@ -744,7 +744,7 @@ export function OrdersPage() {
                         <dd className="font-medium tabular-nums text-slate-800">Rs {detailData.shippingFee}</dd>
                       </div>
                       {Number(detailData.discountAmount) > 0 ? (
-                        <div className="flex justify-between gap-4 text-emerald-800">
+                        <div className="flex justify-between gap-4 text-brand-800">
                           <dt className="min-w-0">
                             Discount
                             {String(detailData.couponCode || "").trim()
@@ -754,10 +754,10 @@ export function OrdersPage() {
                           <dd className="shrink-0 font-medium tabular-nums">−Rs {Number(detailData.discountAmount)}</dd>
                         </div>
                       ) : null}
-                      <div className="border-t border-emerald-200/60 pt-3">
+                      <div className="border-t border-brand-200/60 pt-3">
                         <div className="flex justify-between gap-4 text-base font-semibold text-slate-900">
                           <dt>Grand total</dt>
-                          <dd className="tabular-nums text-emerald-900">Rs {detailData.grandTotal}</dd>
+                          <dd className="tabular-nums text-brand-900">Rs {detailData.grandTotal}</dd>
                         </div>
                       </div>
                     </dl>
@@ -863,7 +863,7 @@ export function OrdersPage() {
                 <button
                   type="submit"
                   disabled={returnPending}
-                  className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+                  className="rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold hover:bg-gold-600 text-brand-950 disabled:opacity-60"
                 >
                   {returnPending ? "Submitting…" : "Submit request"}
                 </button>
@@ -891,7 +891,7 @@ export function OrdersPage() {
               </div>
             ) : null}
             {reviewSuccess ? (
-              <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+              <div className="mt-3 rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm text-brand-800">
                 {reviewSuccess}
               </div>
             ) : null}
@@ -972,7 +972,7 @@ export function OrdersPage() {
                 <button
                   type="submit"
                   disabled={reviewPending}
-                  className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+                  className="rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold hover:bg-gold-600 text-brand-950 disabled:opacity-60"
                 >
                   {reviewPending ? "Submitting..." : "Submit Review"}
                 </button>

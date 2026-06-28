@@ -63,7 +63,7 @@ const statusPillClass =
 function orderStatusBadgeClass(status: OrderStatus) {
   switch (status) {
     case 'delivered':
-      return 'bg-emerald-100 text-emerald-800 ring-emerald-200/80'
+      return 'bg-agro-100 text-agro-800 ring-agro-200/80'
     case 'cancelled':
       return 'bg-red-50 text-red-800 ring-red-200/80'
     case 'shipped':
@@ -75,8 +75,8 @@ function orderStatusBadgeClass(status: OrderStatus) {
 }
 
 function paymentBadgeClass(status: PaymentStatus) {
-  if (status === 'paid') return 'bg-emerald-50 text-emerald-800 ring-emerald-100'
-  if (status === 'failed' || status === 'refunded') return 'bg-amber-50 text-amber-900 ring-amber-100'
+  if (status === 'paid') return 'bg-agro-50 text-agro-800 ring-agro-100'
+  if (status === 'failed' || status === 'refunded') return 'bg-gold-50 text-gold-900 ring-gold-100'
   return 'bg-slate-100 text-slate-600 ring-slate-200/80'
 }
 
@@ -84,7 +84,7 @@ function paymentMethodBadgeClass(method: string) {
   const m = (method || '').toLowerCase().trim()
   if (m === 'stripe') return 'bg-violet-100 text-violet-900 ring-violet-200/80'
   if (m === 'cod') return 'bg-teal-100 text-teal-900 ring-teal-200/80'
-  if (m === 'online_pending') return 'bg-amber-100 text-amber-900 ring-amber-200/80'
+  if (m === 'online_pending') return 'bg-gold-100 text-gold-900 ring-gold-200/80'
   return 'bg-indigo-50 text-indigo-900 ring-indigo-200/80'
 }
 
@@ -243,7 +243,7 @@ export function OrderDetails() {
                   <span
                     className={cn(
                       statusPillClass,
-                      'bg-emerald-50 text-[11px] font-semibold tabular-nums text-emerald-900 ring-emerald-200/80',
+                      'bg-agro-50 text-[11px] font-semibold tabular-nums text-agro-900 ring-agro-200/80',
                     )}
                     title="Discount on subtotal"
                   >
@@ -387,7 +387,7 @@ export function OrderDetails() {
                 (step.active
                   ? 'bg-indigo-100 text-indigo-800'
                   : step.done
-                    ? 'bg-emerald-100 text-emerald-800'
+                    ? 'bg-agro-100 text-agro-800'
                     : 'bg-slate-200 text-slate-700')
               }
             >
@@ -436,7 +436,7 @@ export function OrderDetails() {
             <span className="tabular-nums text-slate-900">{formatOrderMoney(Number(order.subtotal))}</span>
           </p>
           {Number(order.discountAmount) > 0 ? (
-            <p className="inline-flex flex-wrap items-center justify-end gap-1.5 text-emerald-900">
+            <p className="inline-flex flex-wrap items-center justify-end gap-1.5 text-agro-900">
               <span className="font-medium text-slate-700">Discount</span>
               {String(order.couponCode || '').trim() ? (
                 <span

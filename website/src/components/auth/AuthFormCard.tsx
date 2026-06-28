@@ -33,7 +33,7 @@ export const AuthFormCard = ({ title, subtitle, children, footer, wide }: AuthFo
 
       <p className="mt-6 text-center text-sm text-slate-500">
 
-        <Link to="/" className="font-medium text-emerald-800 hover:underline">
+        <Link to="/" className="font-medium text-brand-800 hover:underline">
 
           ← Back to home
 

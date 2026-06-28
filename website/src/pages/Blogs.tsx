@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 
 import { apiOrigin } from "../config/api";
 import { getWebsiteBlogs, type WebsiteBlogPost } from "../services/storefront/blogService";
+import { projectName } from "../constants/branding";
 import { blogListPreviewText } from "../utils/blogPreview";
 import { formatBlogTagsLine } from "../utils/blogTags";
 import { formatBlogPublishedDate } from "../utils/formatBlogDate";
@@ -103,7 +104,7 @@ export function BlogsPage() {
     <div className="min-w-0 bg-[#faf9f6]">
       <Seo
         title="Blog"
-        description="Health, wellness, and Ayurvedic tips from DeepaHerbal—articles on nutrition, immunity, and everyday care."
+        description={`Farm news, goat care tips, and updates from ${projectName}.`}
       />
       <section className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-10 pt-6 sm:px-6 lg:px-8">
         <div className="mb-6 flex min-w-0 flex-col gap-4 sm:mb-8 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
@@ -123,7 +124,7 @@ export function BlogsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search blogs..."
-              className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/25"
+              className="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-500/25"
             />
           </div>
         </div>
@@ -155,11 +156,11 @@ export function BlogsPage() {
                 return (
                   <article
                     key={post._id}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-shadow hover:border-emerald-200/80 hover:shadow-md"
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-shadow hover:border-brand-200/80 hover:shadow-md"
                   >
                     <Link
                       to={`/blogs/${encodeURIComponent(post.slug)}`}
-                      className="flex min-h-0 flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:ring-offset-2"
+                      className="flex min-h-0 flex-1 flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/40 focus-visible:ring-offset-2"
                     >
                       <div className="aspect-[16/10] shrink-0 overflow-hidden bg-slate-100">
                         <img
@@ -170,7 +171,7 @@ export function BlogsPage() {
                         />
                       </div>
                       <div className="flex min-h-0 flex-1 flex-col p-4 sm:p-5">
-                        <p className="flex min-w-0 flex-nowrap items-center gap-x-2 text-[11px] font-semibold uppercase tracking-wide text-emerald-700">
+                        <p className="flex min-w-0 flex-nowrap items-center gap-x-2 text-[11px] font-semibold uppercase tracking-wide text-brand-700">
                           <span className="min-w-0 truncate">{formatBlogTagsLine(post.tags)}</span>
                           <span className="shrink-0 font-normal text-slate-300" aria-hidden>
                             |
@@ -188,7 +189,7 @@ export function BlogsPage() {
                         <p className="mt-2 min-h-[3.75rem] line-clamp-3 text-sm leading-relaxed text-slate-600">
                           {preview}
                         </p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 self-start rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-800 transition group-hover:border-emerald-300 group-hover:bg-emerald-100/90">
+                        <span className="mt-4 inline-flex items-center gap-1.5 self-start rounded-full border border-agro-200 bg-agro-100 px-3 py-1.5 text-sm font-semibold text-agro-800 transition group-hover:border-agro-300 group-hover:bg-agro-200/90">
                           Continue reading
                           <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
                         </span>

@@ -10,6 +10,7 @@ import {
   updateUserByAdmin,
   type AuthUserListItem,
 } from "@/services/authService";
+import { ALL_USER_ROLES, ROLE_LABELS, type UserRole } from "@/constants/roles";
 import { cn } from "@/utils/cn";
 
 const PAGE_SIZE = 20;
@@ -49,6 +50,8 @@ function formatDateOnly(iso?: string) {
 function roleBadgeClass(role: string | undefined) {
   const r = String(role ?? "").toLowerCase();
   if (r === "admin") return "bg-violet-100 text-violet-800 ring-violet-200";
+  if (r === "farm_owner") return "bg-brand-100 text-brand-800 ring-brand-200";
+  if (r === "farm_staff") return "bg-gold-100 text-gold-800 ring-gold-200";
   if (r === "customer") return "bg-teal-100 text-teal-800 ring-teal-200";
   return "bg-slate-100 text-slate-700 ring-slate-200";
 }
@@ -73,7 +76,7 @@ export function AdminUsers() {
 
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const [role, setRole] = useState<"" | "admin" | "customer">("");
+  const [role, setRole] = useState<UserRole | "">("");
 
   const [deleteTarget, setDeleteTarget] = useState<AuthUserListItem | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -156,7 +159,7 @@ export function AdminUsers() {
       <div>
         <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">Users</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Customers and admins registered on the store ({totalRecords} total
+          Customers and panel users registered on the site ({totalRecords} total
           {search || role ? " (filtered)" : ""}).
         </p>
       </div>
@@ -190,13 +193,16 @@ export function AdminUsers() {
             id="user-role"
             value={role}
             onChange={(e) =>
-              setRole(e.target.value as "" | "admin" | "customer")
+              setRole(e.target.value as UserRole | "")
             }
             className="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 shadow-sm focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 sm:min-w-[160px]"
           >
             <option value="">All roles</option>
-            <option value="customer">Customer</option>
-            <option value="admin">Admin</option>
+            {ALL_USER_ROLES.map((r) => (
+              <option key={r} value={r}>
+                {ROLE_LABELS[r]}
+              </option>
+            ))}
           </select>
         </div>
       </div>
@@ -250,7 +256,7 @@ export function AdminUsers() {
                         roleBadgeClass(u.activeRoleName),
                       )}
                     >
-                      {u.activeRoleName ?? "—"}
+                      {ROLE_LABELS[u.activeRoleName as UserRole] ?? u.activeRoleName ?? "—"}
                     </span>
                   </td>
                   <td className="px-4 py-3">
@@ -278,7 +284,7 @@ export function AdminUsers() {
                       <span
                         className={cn(
                           "relative inline-flex h-7 w-12 shrink-0 rounded-full transition-colors duration-200",
-                          u.isActive === false ? "bg-slate-300" : "bg-emerald-500 shadow-inner",
+                          u.isActive === false ? "bg-slate-300" : "bg-agro-500 shadow-inner",
                           togglingId === u._id && "opacity-70",
                         )}
                       >

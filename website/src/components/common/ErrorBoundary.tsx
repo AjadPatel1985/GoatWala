@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold text-brand-950 hover:bg-gold-600"
             >
               Refresh
             </button>

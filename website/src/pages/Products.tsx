@@ -247,7 +247,7 @@ export function ProductsPage() {
                 return (
                   <article
                     key={p._id}
-                    className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-[#f4f5f6] shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-emerald-500/70 hover:bg-white hover:shadow-xl hover:shadow-emerald-900/[0.08] focus-within:-translate-y-1 focus-within:border-emerald-500/70 focus-within:bg-white focus-within:shadow-xl focus-within:shadow-emerald-900/[0.08]"
+                    className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-[#f4f5f6] shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand-500/70 hover:bg-white hover:shadow-xl hover:shadow-brand-900/[0.08] focus-within:-translate-y-1 focus-within:border-brand-500/70 focus-within:bg-white focus-within:shadow-xl focus-within:shadow-brand-900/[0.08]"
                   >
                     <div className="relative">
                       {hasDiscount ? (
@@ -285,7 +285,7 @@ export function ProductsPage() {
                         {hasDiscount ? <span className="text-[11px] text-slate-400 line-through">Rs {p.mrp}</span> : null}
                       </div>
                       <div className="flex items-center justify-center gap-1 text-[11px] text-slate-600">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                        <Star className="h-3.5 w-3.5 fill-gold-400 text-gold-400" />
                         <span>{Number(p.ratingAverage ?? 0).toFixed(1)}</span>
                         <span className="text-slate-400">({p.reviewCount ?? 0})</span>
                       </div>
@@ -337,7 +337,7 @@ export function ProductsPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search product..."
-                  className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-emerald-200 focus:ring"
+                  className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none ring-brand-200 focus:ring"
                 />
               </div>
               <div className="mt-5 min-w-0">
@@ -369,7 +369,7 @@ export function ProductsPage() {
                                   : [...prev, cat.slug],
                               )
                             }
-                            className="h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-500"
+                            className="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-500"
                           />
                           <span className="truncate">{cat.name}</span>
                         </label>
@@ -396,7 +396,7 @@ export function ProductsPage() {
                 <button
                   type="button"
                   onClick={applyFilters}
-                  className="rounded-lg bg-emerald-700 px-3 py-2 text-xs font-medium text-white hover:bg-emerald-800"
+                  className="rounded-lg bg-gold-500 px-3 py-2 text-xs font-medium hover:bg-gold-600 text-brand-950"
                 >
                   Apply
                 </button>

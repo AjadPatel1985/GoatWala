@@ -2,11 +2,18 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
+import { projectName } from "../constants/branding";
 import { submitContact } from "../services/storefront/contactService";
 import { extractIndian10Digits, isValidIndianPhone } from "../utils/indianPhone";
 import { fullNameValidationMessage, isValidFullName, normalizeFullName } from "../utils/nameValidation";
 import { isValidEmailShape } from "../utils/formValidation";
 import { Seo } from "../seo/Seo";
+
+const CONTACT_ADDRESS = "Chhatrasal Nagar, Chhatarpur (M.P.) 471001";
+const CONTACT_PHONE = "9993576235";
+const MAP_QUERY = "Chhatrasal Nagar, Chhatarpur, Madhya Pradesh 471001";
+const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&hl=en&z=15&output=embed`;
+const MAP_LINK_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
 
 type ContactFieldErrors = {
   name?: string;
@@ -91,13 +98,13 @@ export const Contact = () => {
   const inputBorder = (key: keyof ContactFieldErrors) =>
     fieldErrors[key]
       ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-      : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20";
+      : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20";
 
   return (
     <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
       <Seo
         title="Contact us"
-        description="Reach the DeepaHerbal team for product questions, order help, or partnerships. We respond as soon as we can."
+        description={`Reach the ${projectName} team for farm visits, goat inquiries, or partnerships. We respond as soon as we can.`}
       />
       <h1 className="text-3xl font-semibold text-slate-900">Contact Us</h1>
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
@@ -229,7 +236,7 @@ export const Contact = () => {
             <button
               type="submit"
               disabled={pending}
-              className="w-full rounded-lg bg-emerald-700 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto sm:px-8"
+              className="w-full rounded-lg bg-gold-500 py-3 text-sm font-semibold text-brand-950 shadow-sm hover:bg-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/30 focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto sm:px-8"
             >
               {pending ? "Sending..." : "Send"}
             </button>
@@ -237,18 +244,39 @@ export const Contact = () => {
         </section>
 
         <aside className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-base font-semibold text-slate-900">Sandipani Healthcare Private Limited</h2>
-          <p className="mt-1 text-sm text-slate-500">(formerly known as Rajputana Agrico)</p>
+          <h2 className="text-base font-semibold text-slate-900">{projectName}</h2>
           <ul className="mt-4 space-y-2 text-sm text-slate-700">
-            <li>Plot No 1, Heavy Industrial Area, Jodhpur, Rajasthan - 342003.</li>
-            <li>0291 3529700</li>
-            <li>care@krishnaayurved.com</li>
+            <li>{CONTACT_ADDRESS}</li>
+            <li>
+              <a href={`tel:+91${CONTACT_PHONE}`} className="font-medium text-brand-800 hover:text-brand-900 hover:underline">
+                {CONTACT_PHONE}
+              </a>
+            </li>
           </ul>
           <p className="mt-5 text-sm text-slate-600">
             <span className="font-medium text-slate-800">Working hours:</span>
             <br />
             9:30 AM to 6:00 PM (Mon to Sat)
           </p>
+
+          <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+            <iframe
+              title={`${projectName} location on Google Maps`}
+              src={MAP_EMBED_URL}
+              className="aspect-[4/3] min-h-[220px] w-full border-0 sm:aspect-video"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+          <a
+            href={MAP_LINK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex text-sm font-medium text-brand-800 hover:text-brand-900 hover:underline"
+          >
+            Open in Google Maps
+          </a>
         </aside>
       </div>
     </main>

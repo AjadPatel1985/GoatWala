@@ -27,7 +27,7 @@ export function IndianPhoneInput({
 }: IndianPhoneInputProps) {
   return (
     <div
-      className={`mt-1 flex min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 ${className}`}
+      className={`mt-1 flex min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 ${className}`}
     >
       <div className="inline-flex shrink-0 items-center gap-1 border-r border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700">
         <span aria-hidden>🇮🇳</span>

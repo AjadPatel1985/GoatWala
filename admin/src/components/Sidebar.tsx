@@ -1,26 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { cn } from '@/utils/cn'
-import logoSvg from '@/assets/logo.svg?url'
+import { adminPanelLabel, logoSrc, projectName } from '@/constants/branding'
+import { PERMISSIONS } from '@/constants/roles'
+import { hasPermission } from '@/services/authService'
 
 const navItems = [
-  { path: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
-  { path: '/users', label: 'Users', icon: 'users' },
-  { path: '/categories', label: 'Categories', icon: 'categories' },
-  { path: '/products', label: 'Products', icon: 'products' },
-  { path: '/product-reviews', label: 'Product reviews', icon: 'products' },
-  { path: '/blogs', label: 'Blogs', icon: 'blogs' },
-  { path: '/hero-slides', label: 'Hero banners', icon: 'hero' },
-  { path: '/orders', label: 'Orders', icon: 'orders' },
-  { path: '/coupons', label: 'Coupons', icon: 'coupon' },
-  { path: '/inventory', label: 'Inventory', icon: 'inventory' },
-  { path: '/returns', label: 'Returns', icon: 'returns' },
-  { path: '/contacts', label: 'Contacts', icon: 'contacts' },
-  { path: '/subscriptions', label: 'Subscriptions', icon: 'subscriptions' },
-  { path: '/notifications', label: 'Notifications', icon: 'bell' },
-  { path: '/support/tickets', label: 'Support Tickets', icon: 'ticket' },
-  { path: '/audit-logs', label: 'Audit Logs', icon: 'audit' },
+  { path: '/dashboard', label: 'Dashboard', icon: 'dashboard', permission: PERMISSIONS.DASHBOARD_VIEW },
+  { path: '/users', label: 'Users', icon: 'users', permission: PERMISSIONS.USERS_MANAGE },
+  { path: '/roles', label: 'Roles', icon: 'roles', permission: PERMISSIONS.ROLES_MANAGE },
+  { path: '/categories', label: 'Categories', icon: 'categories', permission: PERMISSIONS.CATEGORIES_MANAGE },
+  { path: '/products', label: 'Products', icon: 'products', permission: PERMISSIONS.PRODUCTS_MANAGE },
+  { path: '/blogs', label: 'Blogs', icon: 'blogs', permission: PERMISSIONS.BLOGS_MANAGE, permissionAlt: PERMISSIONS.BLOGS_VIEW },
+  { path: '/hero-slides', label: 'Hero banners', icon: 'hero', permission: PERMISSIONS.HERO_MANAGE },
+  { path: '/orders', label: 'Orders', icon: 'orders', permission: PERMISSIONS.ORDERS_MANAGE },
+  { path: '/coupons', label: 'Coupons', icon: 'coupon', permission: PERMISSIONS.COUPONS_MANAGE },
+  { path: '/inventory', label: 'Inventory', icon: 'inventory', permission: PERMISSIONS.INVENTORY_MANAGE },
+  { path: '/returns', label: 'Returns', icon: 'returns', permission: PERMISSIONS.RETURNS_MANAGE },
+  { path: '/contacts', label: 'Contacts', icon: 'contacts', permission: PERMISSIONS.CONTACTS_MANAGE },
+  { path: '/subscriptions', label: 'Subscriptions', icon: 'subscriptions', permission: PERMISSIONS.SUBSCRIPTIONS_MANAGE, permissionAlt: PERMISSIONS.SUBSCRIPTIONS_VIEW },
+  { path: '/notifications', label: 'Notifications', icon: 'bell', permission: PERMISSIONS.NOTIFICATIONS_SEND },
+  { path: '/support/tickets', label: 'Support Tickets', icon: 'ticket', permission: PERMISSIONS.SUPPORT_MANAGE },
+  { path: '/audit-logs', label: 'Audit Logs', icon: 'audit', permission: PERMISSIONS.AUDIT_VIEW },
 ] as const
+
+type NavItem = (typeof navItems)[number]
+
+function canSeeNavItem(item: NavItem): boolean {
+  if (hasPermission(item.permission)) return true
+  if ("permissionAlt" in item && item.permissionAlt && hasPermission(item.permissionAlt)) return true
+  return false
+}
 
 const iconMap: Record<string, React.ReactNode> = {
   dashboard: (
@@ -115,6 +125,11 @@ const iconMap: Record<string, React.ReactNode> = {
       <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 4a1 1 0 10-2 0v5a1 1 0 00.293.707l3 3a1 1 0 001.414-1.414L11 10.586V6z" />
     </svg>
   ),
+  roles: (
+    <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden>
+      <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+    </svg>
+  ),
 }
 
 interface SidebarProps {
@@ -124,6 +139,11 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const [isLg, setIsLg] = useState(false)
+
+  const visibleNavItems = useMemo(
+    () => navItems.filter((item) => canSeeNavItem(item)),
+    [],
+  )
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)')
@@ -145,14 +165,15 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
         aria-label="Main navigation"
         aria-hidden={isLg ? false : !isOpen}
       >
-        <div className="relative flex items-center justify-center p-6 shrink-0">
+        <div className="relative flex flex-col items-center justify-center gap-2 p-5 shrink-0 sm:p-6">
           <img
-            src={logoSvg}
-            alt="Upthrust"
-            className="h-11 w-auto max-w-[140px] shrink-0 object-contain"
-            width={166}
-            height={54}
+            src={logoSrc}
+            alt={projectName}
+            className="h-auto w-full max-w-[200px] shrink-0 rounded-lg object-contain"
+            width={200}
+            height={120}
           />
+          <p className="text-center text-[11px] font-medium uppercase tracking-wider text-brand-600">{adminPanelLabel}</p>
           <button
             type="button"
             onClick={onClose}
@@ -167,7 +188,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
 
         <nav className="flex-1 overflow-y-auto overflow-x-hidden py-4 px-3 lg:px-4" aria-label="Dashboard menu">
           <ul className="space-y-1" role="list">
-            {navItems.map((item) => (
+            {visibleNavItems.map((item) => (
               <li key={item.path}>
                 <NavLink
                   to={item.path}
@@ -178,8 +199,8 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                       'flex items-center gap-3 min-h-[44px] px-4 py-3 rounded-[45px] text-base font-medium transition-colors',
                       'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2',
                       active
-                        ? 'bg-primary text-white'
-                        : 'bg-rectangle text-primary hover:bg-border/70'
+                        ? 'bg-brand-900 text-white'
+                        : 'bg-brand-50 text-brand-900 hover:bg-brand-100'
                     )
                   }}
                   end={item.path === '/dashboard'}

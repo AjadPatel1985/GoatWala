@@ -32,7 +32,7 @@ export function PasswordInput({
 
   return (
     <div
-      className={`mt-1 flex min-w-0 items-center rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 ${className}`}
+      className={`mt-1 flex min-w-0 items-center rounded-lg border border-slate-200 bg-white shadow-sm focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20 ${className}`}
     >
       <input
         id={id}

@@ -52,8 +52,8 @@ function formatDateTime(iso?: string) {
 
 function statusClasses(status: string) {
   const s = (status || '').toLowerCase()
-  if (s === 'open') return 'bg-blue-50 text-blue-700 border-blue-200'
-  if (s === 'in progress') return 'bg-amber-50 text-amber-800 border-amber-200'
+  if (s === 'open') return 'bg-brand-50 text-brand-700 border-brand-200'
+  if (s === 'in progress') return 'bg-gold-50 text-gold-800 border-gold-200'
   if (s === 'closed') return 'bg-green-50 text-green-800 border-green-200'
   return 'bg-rectangle text-text-secondary border-border'
 }
@@ -61,7 +61,7 @@ function statusClasses(status: string) {
 function priorityClasses(priority: string) {
   const p = (priority || '').toLowerCase()
   if (p === 'high') return 'bg-red-50 text-red-700 border-red-200'
-  if (p === 'medium') return 'bg-amber-50 text-amber-800 border-amber-200'
+  if (p === 'medium') return 'bg-gold-50 text-gold-800 border-gold-200'
   if (p === 'low') return 'bg-green-50 text-green-800 border-green-200'
   return 'bg-rectangle text-text-secondary border-border'
 }

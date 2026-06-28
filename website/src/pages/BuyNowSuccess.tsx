@@ -73,7 +73,7 @@ export function BuyNowSuccessPage() {
           <>
             <p className="mt-3 text-sm text-slate-600">
               Thank you. Your order{" "}
-              <span className="font-semibold text-emerald-800">{orderNumber}</span> was placed successfully.
+              <span className="font-semibold text-brand-800">{orderNumber}</span> was placed successfully.
             </p>
             {grandTotal != null ? (
               <p className="mt-2 text-sm text-slate-600">
@@ -94,7 +94,7 @@ export function BuyNowSuccessPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/orders"
-            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="rounded-lg bg-gold-500 px-4 py-2 text-sm font-semibold hover:bg-gold-600 text-brand-950"
           >
             My orders
           </Link>

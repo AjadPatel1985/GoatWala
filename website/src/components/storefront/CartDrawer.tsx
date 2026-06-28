@@ -105,7 +105,7 @@ export function CartDrawer() {
                   }}
                   placeholder="Enter code"
                   disabled={couponBusy}
-                  className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none ring-emerald-500/0 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 disabled:bg-slate-50"
+                  className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 outline-none ring-brand-500/0 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 disabled:bg-slate-50"
                 />
                 <button
                   type="button"
@@ -146,14 +146,14 @@ export function CartDrawer() {
                 </button>
               </div>
               {appliedCoupon ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3 py-2 text-sm text-emerald-900">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-200 bg-brand-50/80 px-3 py-2 text-sm text-brand-900">
                   <span className="min-w-0">
                     <span className="font-semibold">{appliedCoupon.code}</span>
-                    {appliedCoupon.title ? <span className="text-emerald-800/90"> — {appliedCoupon.title}</span> : null}
+                    {appliedCoupon.title ? <span className="text-brand-800/90"> — {appliedCoupon.title}</span> : null}
                   </span>
                   <button
                     type="button"
-                    className="shrink-0 text-xs font-semibold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
+                    className="shrink-0 text-xs font-semibold text-brand-800 underline underline-offset-2 hover:text-brand-950"
                     onClick={() => {
                       setAppliedCoupon(null);
                       setCouponMsg(null);
@@ -164,7 +164,7 @@ export function CartDrawer() {
                 </div>
               ) : null}
               {couponMsg ? (
-                <p className={`text-xs ${couponMsg.kind === "ok" ? "text-emerald-700" : "text-rose-600"}`} role="status">
+                <p className={`text-xs ${couponMsg.kind === "ok" ? "text-brand-700" : "text-rose-600"}`} role="status">
                   {couponMsg.text}
                 </p>
               ) : null}
@@ -177,7 +177,7 @@ export function CartDrawer() {
               <span className="font-medium text-slate-900">Rs {subtotal.toLocaleString("en-IN")}</span>
             </div>
             {discount > 0 ? (
-              <div className="flex items-center justify-between text-emerald-800">
+              <div className="flex items-center justify-between text-brand-800">
                 <span>Discount</span>
                 <span className="font-medium">− Rs {discount.toLocaleString("en-IN")}</span>
               </div>
@@ -190,7 +190,7 @@ export function CartDrawer() {
             </div>
             <div className="flex items-center justify-between border-t border-slate-200 pt-2">
               <span className="font-semibold text-slate-800">Estimated total</span>
-              <span className="text-lg font-bold text-emerald-900">Rs {estimatedGrand.toLocaleString("en-IN")}</span>
+              <span className="text-lg font-bold text-brand-900">Rs {estimatedGrand.toLocaleString("en-IN")}</span>
             </div>
           </div>
 
@@ -201,7 +201,7 @@ export function CartDrawer() {
               navigate("/buy-now");
             }}
             disabled={items.length === 0}
-            className="mt-4 w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-4 w-full rounded-md bg-gold-500 px-4 py-2.5 text-sm font-semibold hover:bg-gold-600 text-brand-950 disabled:cursor-not-allowed disabled:opacity-50"
           >
             Buy Now
           </button>

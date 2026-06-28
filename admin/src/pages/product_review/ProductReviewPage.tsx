@@ -202,7 +202,7 @@ export function ProductReviewPage() {
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="flex items-center gap-1 text-amber-500">
+                          <div className="flex items-center gap-1 text-gold-500">
                             {stars.map((s) => (
                               <Star key={s} className={`h-4 w-4 ${s <= rating ? "fill-current" : ""}`} />
                             ))}

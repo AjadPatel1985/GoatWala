@@ -95,7 +95,7 @@ export function BuyNowPage() {
           <p className="text-slate-600">Your cart is empty.</p>
           <Link
             to="/products"
-            className="mt-4 inline-flex rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="mt-4 inline-flex rounded-xl bg-gold-500 px-5 py-2.5 text-sm font-semibold hover:bg-gold-600 text-brand-950"
           >
             Browse products
           </Link>
@@ -124,8 +124,8 @@ export function BuyNowPage() {
         noindex
       />
       <div className="mx-auto w-full min-w-0 max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="mb-6 border-b border-emerald-100 pb-5">
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-800/80">Checkout</p>
+        <div className="mb-6 border-b border-brand-100 pb-5">
+          <p className="text-xs font-medium uppercase tracking-wide text-brand-800/80">Checkout</p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Complete your order</h1>
           <p className="mt-1 text-sm text-slate-600">
             Enter shipping details, then pay securely with Stripe.
@@ -138,7 +138,7 @@ export function BuyNowPage() {
             <h2 className="text-lg font-semibold text-slate-900">Shipping details</h2>
             <p className="mt-1 text-xs text-slate-500">We ship across India. Fields marked with * are required.</p>
             {user?.addresses?.length ? (
-              <p className="mt-2 text-xs leading-relaxed text-emerald-800/95">
+              <p className="mt-2 text-xs leading-relaxed text-brand-800/95">
                 Your saved profile address is filled in below. Change anything you need for this order.
               </p>
             ) : null}
@@ -206,10 +206,10 @@ export function BuyNowPage() {
                     }}
                     aria-invalid={fieldErrors.name ? true : undefined}
                     aria-describedby={fieldErrors.name ? "checkout-name-error" : undefined}
-                    className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none ring-emerald-500/0 transition focus:ring-2 ${
+                    className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none ring-brand-500/0 transition focus:ring-2 ${
                       fieldErrors.name
                         ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                        : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/25"
+                        : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/25"
                     }`}
                   />
                   {fieldErrors.name ? (
@@ -264,7 +264,7 @@ export function BuyNowPage() {
                   className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 ${
                     fieldErrors.line1
                       ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                      : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/25"
+                      : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/25"
                   }`}
                 />
                 {fieldErrors.line1 ? (
@@ -295,7 +295,7 @@ export function BuyNowPage() {
                     className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 ${
                       fieldErrors.state
                         ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                        : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/25"
+                        : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/25"
                     }`}
                   >
                     <option value="">Select state</option>
@@ -328,7 +328,7 @@ export function BuyNowPage() {
                     className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 ${
                       fieldErrors.city
                         ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                        : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/25"
+                        : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/25"
                     }`}
                   >
                     <option value="">{stateCode ? "Select city" : "Select state first"}</option>
@@ -365,7 +365,7 @@ export function BuyNowPage() {
                     className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 ${
                       fieldErrors.pincode
                         ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                        : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/25"
+                        : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/25"
                     }`}
                   />
                   {fieldErrors.pincode ? (
@@ -390,7 +390,7 @@ export function BuyNowPage() {
                     className={`mt-1.5 w-full min-w-0 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none focus:ring-2 ${
                       fieldErrors.country
                         ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                        : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/25"
+                        : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/25"
                     }`}
                   />
                   {fieldErrors.country ? (
@@ -401,7 +401,7 @@ export function BuyNowPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/60 p-4">
+              <div className="rounded-2xl border border-brand-200/80 bg-brand-50/60 p-4">
                 <p className="text-sm font-semibold text-slate-900">Payment</p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">
                   You&apos;ll pay with <strong className="text-slate-800">Stripe</strong> (card, UPI, and more). After
@@ -413,7 +413,7 @@ export function BuyNowPage() {
               <button
                 type="submit"
                 disabled={placing}
-                className="w-full rounded-xl bg-emerald-700 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-900/10 transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="w-full rounded-xl bg-gold-500 py-3.5 text-sm font-semibold shadow-md shadow-brand-900/10 transition hover:bg-gold-600 text-brand-950 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {placing ? "Opening secure checkout…" : `Pay Rs ${orderTotal.toLocaleString("en-IN")} securely`}
               </button>
@@ -424,7 +424,7 @@ export function BuyNowPage() {
           {/* Order summary — sticky on large screens */}
           <aside className="order-1 min-w-0 lg:order-2 lg:sticky lg:top-24 lg:self-start">
             <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-md shadow-slate-900/5">
-              <div className="border-b border-slate-100 bg-gradient-to-r from-emerald-50/90 to-white px-5 py-4">
+              <div className="border-b border-slate-100 bg-gradient-to-r from-brand-50/90 to-white px-5 py-4">
                 <h2 className="text-base font-semibold text-slate-900">Order summary</h2>
                 <p className="text-xs text-slate-600">{checkoutItems.length} item(s)</p>
               </div>
@@ -440,7 +440,7 @@ export function BuyNowPage() {
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 text-sm font-medium text-slate-900">{item.name}</p>
                       <p className="mt-0.5 text-xs text-slate-500">Qty {item.quantity}</p>
-                      <p className="mt-1 text-sm font-semibold text-emerald-900">
+                      <p className="mt-1 text-sm font-semibold text-brand-900">
                         Rs {(item.price * item.quantity).toLocaleString("en-IN")}
                       </p>
                     </div>
@@ -453,7 +453,7 @@ export function BuyNowPage() {
                   <span className="font-medium text-slate-900">Rs {itemsSubtotal.toLocaleString("en-IN")}</span>
                 </div>
                 {discount > 0 ? (
-                  <div className="flex flex-wrap items-start justify-between gap-2 text-sm text-emerald-800">
+                  <div className="flex flex-wrap items-start justify-between gap-2 text-sm text-brand-800">
                     <div className="min-w-0">
                       <span>
                         Discount{appliedCoupon?.code ? ` (${appliedCoupon.code})` : ""}
@@ -462,7 +462,7 @@ export function BuyNowPage() {
                         <button
                           type="button"
                           onClick={() => setAppliedCoupon(null)}
-                          className="ml-2 text-xs font-semibold text-emerald-800/90 underline underline-offset-2 hover:text-emerald-950"
+                          className="ml-2 text-xs font-semibold text-brand-800/90 underline underline-offset-2 hover:text-brand-950"
                         >
                           Remove
                         </button>
@@ -479,7 +479,7 @@ export function BuyNowPage() {
                 </div>
                 <div className="flex items-baseline justify-between border-t border-slate-200 pt-3">
                   <span className="text-sm font-semibold text-slate-800">Total</span>
-                  <span className="text-xl font-bold tracking-tight text-emerald-900">
+                  <span className="text-xl font-bold tracking-tight text-brand-900">
                     Rs {orderTotal.toLocaleString("en-IN")}
                   </span>
                 </div>

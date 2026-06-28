@@ -91,7 +91,7 @@ export function BlogTagInput({ id, label, tags, onTagsChange, disabled }: BlogTa
       </label>
       <div
         className={cn(
-          "flex min-h-[2.75rem] min-w-0 flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 shadow-sm transition-colors focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20",
+          "flex min-h-[2.75rem] min-w-0 flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-2 py-1.5 shadow-sm transition-colors focus-within:border-agro-500 focus-within:ring-2 focus-within:ring-agro-500/20",
           disabled && "pointer-events-none opacity-60",
         )}
         onMouseDown={(e) => {
@@ -101,7 +101,7 @@ export function BlogTagInput({ id, label, tags, onTagsChange, disabled }: BlogTa
         {tags.map((t, i) => (
           <span
             key={`${t}-${i}`}
-            className="inline-flex max-w-full items-center gap-0.5 rounded-full border border-emerald-200/90 bg-emerald-50 pl-2.5 pr-1 text-xs font-medium text-emerald-900"
+            className="inline-flex max-w-full items-center gap-0.5 rounded-full border border-agro-200/90 bg-agro-50 pl-2.5 pr-1 text-xs font-medium text-agro-900"
           >
             <span className="truncate py-0.5">{t}</span>
             <button
@@ -109,7 +109,7 @@ export function BlogTagInput({ id, label, tags, onTagsChange, disabled }: BlogTa
               disabled={disabled}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => removeAt(i)}
-              className="shrink-0 rounded-full p-0.5 text-emerald-700 transition hover:bg-emerald-200/80 hover:text-emerald-950 disabled:pointer-events-none"
+              className="shrink-0 rounded-full p-0.5 text-agro-700 transition hover:bg-agro-200/80 hover:text-agro-950 disabled:pointer-events-none"
               aria-label={`Remove tag ${t}`}
             >
               <X className="h-3.5 w-3.5" aria-hidden />

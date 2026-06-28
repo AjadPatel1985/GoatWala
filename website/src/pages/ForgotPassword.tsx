@@ -75,7 +75,7 @@ export const ForgotPassword = () => {
         subtitle="We will email a reset link if this address is registered."
         footer={
           <>
-            <Link to="/login" className="font-semibold text-emerald-800 hover:underline">
+            <Link to="/login" className="font-semibold text-brand-800 hover:underline">
               Back to sign in
             </Link>
           </>
@@ -102,7 +102,7 @@ export const ForgotPassword = () => {
               className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-slate-900 shadow-sm focus:outline-none focus:ring-2 disabled:bg-slate-50 ${
                 emailError
                   ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                  : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                  : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
               }`}
             />
             {emailError ? (
@@ -116,7 +116,7 @@ export const ForgotPassword = () => {
             <button
               type="submit"
               disabled={pending}
-              className="w-full rounded-lg bg-emerald-700 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:opacity-60"
+              className="w-full rounded-lg bg-gold-500 py-3 text-sm font-semibold shadow-sm hover:bg-gold-600 text-brand-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
             >
               {pending ? "Sending…" : "Send reset link"}
             </button>

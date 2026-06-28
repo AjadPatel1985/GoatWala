@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
 import { DashboardLayout } from '@/layouts/DashboardLayout'
 import { Login } from '@/pages/Login'
@@ -22,10 +23,26 @@ import { NotificationEmail } from '@/pages/notifications'
 import { Profile } from '@/pages/Profile'
 import { SupportList } from '@/pages/support/SupportList'
 import { SupportChatHistory } from '@/pages/support/SupportChatHistory'
+import { FarmRegister } from '@/pages/farm'
 import { Unauthorized } from '@/pages/Unauthorized'
+import ProtectedRoute from '@/routes/ProtectedRoute'
+import { PERMISSIONS } from '@/constants/roles'
+
+function PanelLayout() {
+  return (
+    <ProtectedRoute>
+      <DashboardLayout />
+    </ProtectedRoute>
+  )
+}
+
+function withPermission(permission: string, element: ReactNode) {
+  return <ProtectedRoute permission={permission}>{element}</ProtectedRoute>
+}
 
 export const routes = [
   { path: '/login', element: <Login /> },
+  { path: '/register-farm', element: <FarmRegister /> },
   { path: '/forgot-password', element: <ForgotPassword /> },
   { path: '/reset-password/:token', element: <ResetPassword /> },
   { path: '/reset-password', element: <ResetPassword /> },
@@ -35,7 +52,7 @@ export const routes = [
   },
   {
     path: '/',
-    element: <DashboardLayout />,
+    element: <PanelLayout />,
     children: [
       { index: true, element: <Navigate to="/dashboard" replace /> },
       {
@@ -48,7 +65,7 @@ export const routes = [
       },
       {
         path: 'users',
-        element: <AdminUsers />,
+        element: withPermission(PERMISSIONS.USERS_MANAGE, <AdminUsers />),
       },
       {
         path: 'categories',
@@ -116,11 +133,11 @@ export const routes = [
       },
       {
         path: 'audit-logs',
-        element: <AuditLogs />,
+        element: withPermission(PERMISSIONS.AUDIT_VIEW, <AuditLogs />),
       },
       {
         path: 'roles',
-        element: <RoleManagement />,
+        element: withPermission(PERMISSIONS.ROLES_MANAGE, <RoleManagement />),
       },
       {
         path: 'orders/:orderId',

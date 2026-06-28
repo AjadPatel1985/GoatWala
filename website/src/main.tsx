@@ -4,8 +4,6 @@ import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from "react-router-dom";
 import { siteDocumentTitle } from "./constants/branding";
 import { ErrorBoundary } from "./components/common/ErrorBoundary";
-import { AuthProvider } from "./contexts/AuthContext";
-import { CartProvider } from "./contexts/CartContext";
 import "./index.css";
 import App from "./App.tsx";
 
@@ -16,11 +14,7 @@ createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <HelmetProvider>
         <ErrorBoundary>
-          <AuthProvider>
-            <CartProvider>
-              <App />
-            </CartProvider>
-          </AuthProvider>
+          <App />
         </ErrorBoundary>
       </HelmetProvider>
     </BrowserRouter>

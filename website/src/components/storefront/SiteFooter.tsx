@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { projectName } from "../../constants/branding";
+import { FOOTER_NAV } from "../../config/navigation";
 import { subscribeEmail } from "../../services/storefront/subscriptionService";
 
 const linkClass =
-  "block min-w-0 py-1 text-sm text-slate-600 transition-colors hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:ring-offset-2 rounded-sm";
+  "block min-w-0 py-1 text-sm text-stone-600 transition-colors hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/40 focus-visible:ring-offset-2 rounded-sm";
 
 function IconFacebook({ className }: { className?: string }) {
   return (
@@ -34,7 +35,6 @@ function IconYoutube({ className }: { className?: string }) {
 export const SiteFooter = () => {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const { pathname } = useLocation();
 
   const onSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -56,116 +56,72 @@ export const SiteFooter = () => {
     }
   };
 
+  const footerColumns = [FOOTER_NAV.farm, FOOTER_NAV.goats, FOOTER_NAV.company];
+
   return (
     <footer className="mt-auto w-full min-w-0 overflow-x-hidden">
-      {pathname !== "/support" ? (
-        <section className="border-t border-amber-100/80 bg-[#fdf3e8] py-8 sm:py-10">
-          <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8">
-            <div className="min-w-0 flex-1 lg:max-w-xl">
-              <h2 className="text-balance text-xl font-semibold text-emerald-900 sm:text-2xl">
-                Subscribe to our emails
-              </h2>
-              <p className="mt-2 text-pretty text-sm text-slate-600">
-                Get Updates on Products Offers and Discounts
-              </p>
-            </div>
-            <form
-              className="flex min-w-0 w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-2 lg:w-auto lg:max-w-md lg:flex-nowrap lg:shrink-0"
-              onSubmit={onSubscribe}
-            >
-              <label htmlFor="footer-newsletter-email" className="sr-only">
-                Email
-              </label>
-              <input
-                id="footer-newsletter-email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
-                className="min-w-0 w-full flex-1 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm outline-none ring-emerald-500/30 focus:ring-2 sm:min-w-[200px]"
-              />
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full shrink-0 rounded-full bg-emerald-800 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:min-w-[120px]"
-              >
-                {submitting ? "Subscribing..." : "Subscribe"}
-              </button>
-            </form>
+      <section className="border-t border-brand-200/80 bg-brand-50 py-8 sm:py-10">
+        <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8">
+          <div className="min-w-0 flex-1 lg:max-w-xl">
+            <h2 className="text-balance text-xl font-semibold text-brand-900 sm:text-2xl">Subscribe to our emails</h2>
+            <p className="mt-2 text-pretty text-sm text-stone-600">
+              Farm updates, visit schedules, and news from {projectName}.
+            </p>
           </div>
-        </section>
-      ) : null}
+          <form
+            className="flex min-w-0 w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-2 lg:w-auto lg:max-w-md lg:flex-nowrap lg:shrink-0"
+            onSubmit={onSubscribe}
+          >
+            <label htmlFor="footer-newsletter-email" className="sr-only">
+              Email
+            </label>
+            <input
+              id="footer-newsletter-email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Email"
+              className="min-w-0 w-full flex-1 rounded-full border border-stone-200 bg-white px-4 py-3 text-sm text-stone-900 shadow-sm outline-none ring-gold-500/30 focus:ring-2 sm:min-w-[200px]"
+            />
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full shrink-0 rounded-full bg-gold-600 px-6 py-3 text-sm font-semibold text-brand-950 hover:bg-gold-500 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:min-w-[120px]"
+            >
+              {submitting ? "Subscribing..." : "Subscribe"}
+            </button>
+          </form>
+        </div>
+      </section>
 
-      {/* Main links — mobile: stacked; sm–md: 2–3 cols; xl: single row */}
-      <section className="border-t border-emerald-100 bg-emerald-50/90 py-8 sm:py-9 lg:py-10">
+      <section className="border-t border-brand-200 bg-brand-50/60 py-8 sm:py-10 lg:py-12">
         <div className="mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid w-full min-w-0 grid-cols-1 gap-x-4 gap-y-7 sm:grid-cols-2 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-5 lg:gap-x-5 lg:gap-y-6 xl:gap-x-6">
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900">About Us</h3>
-              <ul className="mt-3 space-y-2">
-                <li>
-                  <Link to="/about-us" className={linkClass}>
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className={linkClass}>
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/blogs" className={linkClass}>
-                    Blog
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+            {footerColumns.map((col) => (
+              <div key={col.title} className="min-w-0">
+                <h3 className="text-sm font-bold text-brand-900">{col.title}</h3>
+                <ul className="mt-3 space-y-2">
+                  {col.links.map((link) => (
+                    <li key={link.to + link.label}>
+                      <Link to={link.to} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
             <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900">Your Account</h3>
+              <h3 className="text-sm font-bold text-brand-900">{FOOTER_NAV.connect.title}</h3>
               <ul className="mt-3 space-y-2">
-                <li>
-                  <Link to="/login" className={linkClass}>
-                    Login
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/register" className={linkClass}>
-                    Create Account
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900">Policies</h3>
-              <ul className="mt-3 space-y-2">
-                <li>
-                  <Link to="/terms" className={linkClass}>
-                    Terms &amp; Conditions
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/privacy" className={linkClass}>
-                    Privacy Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/shipping" className={linkClass}>
-                    Shipping Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/returns" className={linkClass}>
-                    Return Policy
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900">Let&apos;s Connect</h3>
-              <ul className="mt-3 space-y-2">
+                {FOOTER_NAV.connect.links.map((link) => (
+                  <li key={link.to + link.label}>
+                    <Link to={link.to} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <a href="#" className={`${linkClass} inline-flex items-center gap-2`}>
                     <IconFacebook className="h-4 w-4 shrink-0" />
@@ -186,27 +142,11 @@ export const SiteFooter = () => {
                 </li>
               </ul>
             </div>
-
-            <div className="min-w-0">
-              <h3 className="text-sm font-bold text-slate-900">Also Available At</h3>
-              <ul className="mt-3 space-y-2">
-                <li>
-                  <a href="#" className={linkClass}>
-                    Amazon.in
-                  </a>
-                </li>
-                <li>
-                  <a href="#" className={linkClass}>
-                    Flipkart
-                  </a>
-                </li>
-              </ul>
-            </div>
           </div>
         </div>
       </section>
 
-      <div className="border-t border-emerald-200 bg-emerald-100/80 py-4 text-center text-xs text-slate-600">
+      <div className="border-t border-brand-200 bg-brand-100/80 py-4 text-center text-xs text-stone-600">
         <p>
           © {new Date().getFullYear()} {projectName}. All rights reserved.
         </p>

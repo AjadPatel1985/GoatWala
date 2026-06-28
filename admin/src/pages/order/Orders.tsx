@@ -53,7 +53,7 @@ function shipmentDraftFromOrder(o: ManageOrderDto): ManageOrderShipment {
 function orderStatusBadgeClass(status: OrderStatus) {
   switch (status) {
     case 'delivered':
-      return 'bg-emerald-100 text-emerald-800 ring-emerald-200/80'
+      return 'bg-agro-100 text-agro-800 ring-agro-200/80'
     case 'cancelled':
       return 'bg-red-50 text-red-800 ring-red-200/80'
     case 'shipped':
@@ -65,8 +65,8 @@ function orderStatusBadgeClass(status: OrderStatus) {
 }
 
 function paymentBadgeClass(status: PaymentStatus) {
-  if (status === 'paid') return 'bg-emerald-50 text-emerald-800 ring-emerald-100'
-  if (status === 'failed' || status === 'refunded') return 'bg-amber-50 text-amber-900 ring-amber-100'
+  if (status === 'paid') return 'bg-agro-50 text-agro-800 ring-agro-100'
+  if (status === 'failed' || status === 'refunded') return 'bg-gold-50 text-gold-900 ring-gold-100'
   return 'bg-slate-100 text-slate-600 ring-slate-200/80'
 }
 
@@ -390,7 +390,7 @@ export function Orders() {
                             >
                               {String(o.couponCode || '').trim() || '—'}
                             </p>
-                            <p className="tabular-nums text-emerald-800">−{Number(o.discountAmount)}</p>
+                            <p className="tabular-nums text-agro-800">−{Number(o.discountAmount)}</p>
                           </div>
                         ) : (
                           <span className="text-xs text-slate-400">—</span>

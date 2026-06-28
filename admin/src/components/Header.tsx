@@ -122,7 +122,7 @@ export function Header({ onMenuClick }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-30 h-[66px] min-h-[66px] bg-rectangle">
+    <header className="sticky top-0 z-30 h-[66px] min-h-[66px] bg-white border-b border-brand-200/80">
       <div className="flex h-full min-w-0 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <button
           type="button"

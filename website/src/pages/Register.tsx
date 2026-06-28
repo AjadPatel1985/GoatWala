@@ -127,7 +127,7 @@ export const Register = () => {
         footer={
           <>
             Already have an account?{" "}
-            <Link to="/login" className="font-semibold text-emerald-800 hover:underline">
+            <Link to="/login" className="font-semibold text-brand-800 hover:underline">
               Sign in
             </Link>
           </>
@@ -160,7 +160,7 @@ export const Register = () => {
               className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                 fieldErrors.name
                   ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                  : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                  : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
               }`}
             />
             {fieldErrors.name ? (
@@ -190,7 +190,7 @@ export const Register = () => {
               className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                 fieldErrors.email
                   ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                  : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                  : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
               }`}
             />
             {fieldErrors.email ? (
@@ -305,7 +305,7 @@ export const Register = () => {
                 }}
                 aria-invalid={fieldErrors.terms ? true : undefined}
                 aria-describedby={fieldErrors.terms ? "reg-terms-error" : undefined}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-emerald-700 focus:ring-emerald-500"
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-700 focus:ring-brand-500"
               />
               <label htmlFor="reg-terms" className="min-w-0 text-sm leading-snug text-slate-700">
                 I agree to the{" "}
@@ -313,7 +313,7 @@ export const Register = () => {
                   to="/terms"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-emerald-800 hover:underline"
+                  className="font-semibold text-brand-800 hover:underline"
                   onClick={(e) => e.stopPropagation()}
                 >
                   Terms &amp; Conditions
@@ -323,7 +323,7 @@ export const Register = () => {
                   to="/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-emerald-800 hover:underline"
+                  className="font-semibold text-brand-800 hover:underline"
                   onClick={(e) => e.stopPropagation()}
                 >
                   Privacy Policy
@@ -341,7 +341,7 @@ export const Register = () => {
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-lg bg-emerald-700 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:opacity-60"
+            className="w-full rounded-lg bg-gold-500 py-3 text-sm font-semibold shadow-sm hover:bg-gold-600 text-brand-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
           >
             {pending ? "Creating account…" : "Create account"}
           </button>

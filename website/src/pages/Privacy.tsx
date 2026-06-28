@@ -10,8 +10,8 @@ export function PrivacyPage() {
         description="How DeepaHerbal collects, uses, and protects your personal information when you shop with us online."
       />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <header className="mb-8 border-b border-emerald-200/80 pb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-emerald-900 sm:text-3xl">Privacy Policy</h1>
+        <header className="mb-8 border-b border-brand-200/80 pb-6">
+          <h1 className="text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">Privacy Policy</h1>
           <p className="mt-2 text-sm text-slate-600">
             This policy explains how we collect, use, store, and protect your personal information when you use our
             website and purchase health and wellness products from us.
@@ -31,7 +31,7 @@ export function PrivacyPage() {
               policy, use our{" "}
               <Link
                 to="/contact"
-                className="font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900"
+                className="font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-brand-900"
               >
                 Contact Us
               </Link>{" "}
@@ -95,7 +95,7 @@ export function PrivacyPage() {
               rights, contact us via{" "}
               <Link
                 to="/contact"
-                className="font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900"
+                className="font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-brand-900"
               >
                 Contact Us
               </Link>
@@ -126,7 +126,7 @@ export function PrivacyPage() {
               Please also read our{" "}
               <Link
                 to="/terms"
-                className="font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900"
+                className="font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-brand-900"
               >
                 Terms &amp; Conditions
               </Link>

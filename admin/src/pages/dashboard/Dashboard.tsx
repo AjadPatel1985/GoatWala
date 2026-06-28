@@ -251,7 +251,7 @@ export function Dashboard() {
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-50 text-gold-700">
               <MessageCircle className="h-5 w-5" aria-hidden />
             </div>
             <div>
@@ -330,7 +330,7 @@ export function Dashboard() {
         {/* Low stock */}
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-amber-600" aria-hidden />
+            <AlertTriangle className="h-5 w-5 text-gold-600" aria-hidden />
             <h2 className="text-base font-semibold text-slate-900 sm:text-lg">
               Low stock (≤10 units)
             </h2>
@@ -355,7 +355,7 @@ export function Dashboard() {
                       <p className="text-xs text-slate-500">SKU {p.sku}</p>
                     )}
                   </div>
-                  <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
+                  <span className="shrink-0 rounded-full bg-gold-100 px-2.5 py-0.5 text-xs font-semibold text-gold-900">
                     {Number(p.stockQuantity ?? 0)} left
                   </span>
                 </li>
@@ -409,7 +409,7 @@ export function Dashboard() {
                         <span
                           className={cn(
                             "inline-flex rounded-full px-2 py-0.5 text-xs font-medium capitalize",
-                            o.orderStatus === "delivered" && "bg-emerald-100 text-emerald-800",
+                            o.orderStatus === "delivered" && "bg-agro-100 text-agro-800",
                             o.orderStatus === "cancelled" && "bg-slate-200 text-slate-700",
                             o.orderStatus !== "delivered" &&
                               o.orderStatus !== "cancelled" &&

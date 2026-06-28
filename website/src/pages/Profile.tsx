@@ -199,11 +199,11 @@ export const Profile = () => {
       />
       <AuthFormCard title="Your profile" subtitle={`Signed in as ${user.email}`} wide>
       <div className="mb-6 flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-emerald-100 bg-emerald-50">
+        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border border-brand-100 bg-brand-50">
           {imgSrc ? (
             <img src={imgSrc} alt="" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex h-full w-full items-center justify-center text-2xl font-semibold text-emerald-800">
+            <div className="flex h-full w-full items-center justify-center text-2xl font-semibold text-brand-800">
               {user.name.slice(0, 1).toUpperCase()}
             </div>
           )}
@@ -212,7 +212,7 @@ export const Profile = () => {
           <p className="text-sm text-slate-600">
             Role: <span className="font-medium text-slate-800">{roleLabel}</span>
           </p>
-          <label className="mt-2 inline-block cursor-pointer text-sm font-medium text-emerald-800 hover:underline">
+          <label className="mt-2 inline-block cursor-pointer text-sm font-medium text-brand-800 hover:underline">
             Change photo
             <input
               type="file"
@@ -232,7 +232,7 @@ export const Profile = () => {
           </div>
         ) : null}
         {success ? (
-          <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-900" role="status">
+          <div className="rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm text-brand-900" role="status">
             {success}
           </div>
         ) : null}
@@ -256,7 +256,7 @@ export const Profile = () => {
             className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
               profileFieldErrors.name
                 ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
             }`}
           />
           {profileFieldErrors.name ? (
@@ -285,7 +285,7 @@ export const Profile = () => {
             className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
               profileFieldErrors.email
                 ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
             }`}
           />
           {profileFieldErrors.email ? (
@@ -354,7 +354,7 @@ export const Profile = () => {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-lg bg-emerald-700 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:opacity-60"
+          className="w-full rounded-lg bg-gold-500 py-3 text-sm font-semibold shadow-sm hover:bg-gold-600 text-brand-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:opacity-60"
         >
           {pending ? "Saving…" : "Save profile"}
         </button>
@@ -391,7 +391,7 @@ export const Profile = () => {
                 className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                   addrFieldErrors.fullName
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                    : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                    : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
                 }`}
               />
               {addrFieldErrors.fullName ? (
@@ -447,7 +447,7 @@ export const Profile = () => {
               className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                 addrFieldErrors.delivery
                   ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                  : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                  : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
               }`}
             />
             {addrFieldErrors.delivery ? (
@@ -478,7 +478,7 @@ export const Profile = () => {
                 className={`mt-1 w-full min-w-0 rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                   addrFieldErrors.state
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                    : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                    : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
                 }`}
               >
                 <option value="">Select state</option>
@@ -511,7 +511,7 @@ export const Profile = () => {
                 className={`mt-1 w-full min-w-0 rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 ${
                   addrFieldErrors.city
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                    : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                    : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
                 }`}
               >
                 <option value="">{addrStateCode ? "Select city" : "Select state first"}</option>
@@ -545,7 +545,7 @@ export const Profile = () => {
                 className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                   addrFieldErrors.pincode
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                    : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                    : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
                 }`}
               />
               {addrFieldErrors.pincode ? (
@@ -570,7 +570,7 @@ export const Profile = () => {
                 className={`mt-1 w-full min-w-0 rounded-lg border px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
                   addrFieldErrors.country
                     ? "border-red-300 focus:border-red-500 focus:ring-red-500/20"
-                    : "border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20"
+                    : "border-slate-200 focus:border-brand-500 focus:ring-brand-500/20"
                 }`}
               />
               {addrFieldErrors.country ? (
@@ -591,14 +591,14 @@ export const Profile = () => {
               value={addrDeliveryNotes}
               onChange={(e) => setAddrDeliveryNotes(e.target.value)}
               placeholder="e.g. Ring doorbell twice"
-              className="mt-1 w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="mt-1 w-full min-w-0 rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             />
           </div>
 
           <button
             type="submit"
             disabled={addrPending}
-            className="w-full rounded-xl bg-emerald-700 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-900/15 transition hover:bg-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-gold-500 py-3.5 text-sm font-semibold shadow-md shadow-brand-900/15 transition hover:bg-gold-600 text-brand-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {addrPending ? "Saving address…" : "Save delivery address"}
           </button>

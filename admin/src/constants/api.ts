@@ -27,7 +27,7 @@ export const ENDPOINTS = {
     resetPassword: "/api/v1/auth/resetPassword",
     me: "/api/v1/auth/me",
     logout: "/api/v1/auth/logout",
-    /** Admin: paginated users (`?page=&limit=&search=&role=admin|customer&isActive=true|false`) */
+    /** Admin: paginated users (`?page=&limit=&search=&role=admin|farm_owner|farm_staff|customer&isActive=true|false`) */
     users: "/api/v1/auth/users",
   },
   /** Product categories — `GET /` public; `GET /manage` admin list; `POST /` create; `PATCH|DELETE /:id` */
@@ -81,5 +81,10 @@ export const ENDPOINTS = {
     returnsRoot: "/api/v1/returns",
     auditLogsManage: "/api/v1/audit-logs/manage",
     roles: "/api/v1/roles",
+  },
+  /** Farm registration & GTMS onboarding */
+  farms: {
+    register: "/api/v1/farms/register",
+    plansPublic: "/api/v1/farms/plans",
   },
 } as const;

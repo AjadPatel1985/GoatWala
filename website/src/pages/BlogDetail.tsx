@@ -1,12 +1,9 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Link, useLocation, useParams } from "react-router-dom";
-import { toast } from "react-toastify";
+import { Link, useParams } from "react-router-dom";
 
 import { apiOrigin } from "../config/api";
-import { useAuth } from "../contexts/AuthContext";
 import {
-  createBlogComment,
   getBlogComments,
   getWebsiteBlogBySlug,
   getWebsiteBlogs,
@@ -18,7 +15,6 @@ import { JsonLd } from "../seo/JsonLd";
 import { Seo } from "../seo/Seo";
 import { absoluteUrl } from "../seo/siteUrl";
 import { blogListPreviewText } from "../utils/blogPreview";
-import { validateBlogComment } from "../utils/blogCommentValidation";
 import { formatBlogTagsLine } from "../utils/blogTags";
 import { formatBlogPublishedDate } from "../utils/formatBlogDate";
 import { BlogShare } from "../components/storefront/BlogShare";
@@ -60,16 +56,11 @@ function formatCommentDate(value?: string) {
 
 export function BlogDetailPage() {
   const { slug = "" } = useParams();
-  const location = useLocation();
-  const { user, ready } = useAuth();
   const [loading, setLoading] = useState(true);
   const [post, setPost] = useState<WebsiteBlogPost | null>(null);
   const [related, setRelated] = useState<WebsiteBlogPost[]>([]);
   const [comments, setComments] = useState<BlogCommentPublic[]>([]);
   const [commentsLoading, setCommentsLoading] = useState(false);
-  const [commentText, setCommentText] = useState("");
-  const [commentSubmitting, setCommentSubmitting] = useState(false);
-  const [commentError, setCommentError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
@@ -108,11 +99,6 @@ export function BlogDetailPage() {
     return () => {
       active = false;
     };
-  }, [slug]);
-
-  useEffect(() => {
-    setCommentText("");
-    setCommentError(null);
   }, [slug]);
 
   const isLiveBlogPost = Boolean(post?._id);
@@ -181,7 +167,7 @@ export function BlogDetailPage() {
   if (loading) {
     return (
       <>
-        <Seo title="Blog article" description="Loading article on DeepaHerbal." noindex />
+        <Seo title="Blog article" description={`Loading article on ${projectName}.`} noindex />
         <div className="mx-auto flex min-h-[40vh] w-full max-w-7xl items-center justify-center px-4 text-sm text-slate-600 sm:px-6 lg:px-8">
           Loading blog detail...
         </div>
@@ -197,7 +183,7 @@ export function BlogDetailPage() {
         <p className="mt-2 text-sm text-slate-600">It may have been removed or the link is incorrect.</p>
         <Link
           to="/blogs"
-          className="mt-6 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+          className="mt-6 rounded-lg bg-gold-500 px-4 py-2.5 text-sm font-semibold text-brand-950 hover:bg-gold-600"
         >
           Back to blog
         </Link>
@@ -214,35 +200,6 @@ export function BlogDetailPage() {
   const contentIsHtml = isLikelyHtml(contentBody);
   const coverImageAltText = (post.coverImageAlt ?? "").trim() || post.title;
 
-  const loginReturnPath = location.pathname || `/blogs/${encodeURIComponent(slug)}`;
-
-  const onSubmitComment = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!slug || !isLiveBlogPost) return;
-    setCommentError(null);
-    const validation = validateBlogComment(commentText);
-    if (!validation.ok) {
-      setCommentError(validation.message);
-      return;
-    }
-    setCommentSubmitting(true);
-    try {
-      const created = await createBlogComment(slug, validation.text);
-      if (created.status === "approved") {
-        setComments((prev) => [created, ...prev]);
-        toast.success("Comment posted.");
-      } else {
-        toast.success("Comment submitted for review. It will appear after approval.");
-      }
-      setCommentText("");
-      setCommentError(null);
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Could not post comment.");
-    } finally {
-      setCommentSubmitting(false);
-    }
-  };
-
   return (
     <>
       <Seo
@@ -256,12 +213,12 @@ export function BlogDetailPage() {
     <div className="min-w-0 bg-[#faf9f6]">
       <section className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-10 pt-6 sm:px-6 lg:px-8">
         <div className="mb-4 text-xs text-slate-500">
-          <Link to="/blogs" className="hover:text-emerald-700">Blog</Link> / {post.title}
+          <Link to="/blogs" className="hover:text-brand-700">Blog</Link> / {post.title}
         </div>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <article className="rounded-xl border border-slate-200 bg-white p-5">
             <h1 className="text-2xl font-semibold text-slate-900 sm:text-3xl">{post.title}</h1>
-            <p className="mt-2 flex min-w-0 flex-nowrap items-center gap-x-2 text-xs uppercase tracking-wide text-emerald-700">
+            <p className="mt-2 flex min-w-0 flex-nowrap items-center gap-x-2 text-xs uppercase tracking-wide text-brand-700">
               <span className="min-w-0 truncate">{formatBlogTagsLine(post.tags)}</span>
               <span className="shrink-0 font-normal text-slate-300" aria-hidden>
                 |
@@ -302,7 +259,7 @@ export function BlogDetailPage() {
                 {commentsLoading ? (
                   <p className="mt-3 text-sm text-slate-500">Loading comments…</p>
                 ) : comments.length === 0 ? (
-                  <p className="mt-3 text-sm text-slate-500">No comments yet. Be the first to share your thoughts.</p>
+                  <p className="mt-3 text-sm text-slate-500">No comments yet.</p>
                 ) : (
                   <ul className="mt-4 space-y-4">
                     {comments.map((c) => (
@@ -318,75 +275,6 @@ export function BlogDetailPage() {
                     ))}
                   </ul>
                 )}
-
-                <div className="mt-6">
-                  {!ready ? (
-                    <p className="text-sm text-slate-500">Checking sign-in…</p>
-                  ) : user ? (
-                    <form noValidate onSubmit={(ev) => void onSubmitComment(ev)} className="space-y-3">
-                      <label htmlFor="blog-comment-body" className="block text-sm font-medium text-slate-700">
-                        Add a comment
-                      </label>
-                      <textarea
-                        id="blog-comment-body"
-                        value={commentText}
-                        onChange={(e) => {
-                          setCommentText(e.target.value);
-                          setCommentError(null);
-                        }}
-                        rows={4}
-                        maxLength={2000}
-                        placeholder="Share your thoughts…"
-                        aria-invalid={commentError ? true : undefined}
-                        aria-describedby={commentError ? "blog-comment-hint blog-comment-error" : "blog-comment-hint"}
-                        className={`min-h-0 w-full min-w-0 rounded-lg border px-3 py-2.5 text-sm text-slate-900 shadow-sm focus:outline-none focus:ring-2 ${
-                          commentError
-                            ? "border-red-300 focus:border-red-500 focus:ring-red-500/25"
-                            : "border-slate-300 focus:border-emerald-500 focus:ring-emerald-500/20"
-                        }`}
-                      />
-                      <p id="blog-comment-hint" className="text-xs text-slate-500">
-                        No links or HTML. Be respectful — inappropriate language is not allowed.
-                      </p>
-                      {commentError ? (
-                        <p id="blog-comment-error" className="text-sm text-red-600" role="alert">
-                          {commentError}
-                        </p>
-                      ) : null}
-                      <div className="flex flex-wrap items-center gap-3">
-                        <button
-                          type="submit"
-                          disabled={commentSubmitting}
-                          className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                          {commentSubmitting ? "Posting…" : "Post comment"}
-                        </button>
-                        <span className="text-xs text-slate-500">You must be signed in as a customer to post.</span>
-                      </div>
-                    </form>
-                  ) : (
-                    <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 text-sm text-slate-700">
-                      <p className="font-medium text-slate-900">Sign in to comment</p>
-                      <p className="mt-1 text-slate-600">Only logged-in customers can post comments on this blog.</p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        <Link
-                          to="/login"
-                          state={{ from: loginReturnPath }}
-                          className="inline-flex rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-                        >
-                          Log in
-                        </Link>
-                        <Link
-                          to="/register"
-                          state={{ from: loginReturnPath }}
-                          className="inline-flex rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50"
-                        >
-                          Create account
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-                </div>
               </section>
             ) : (
               <p className="mt-8 border-t border-slate-100 pt-6 text-sm text-slate-500">
@@ -409,7 +297,7 @@ export function BlogDetailPage() {
                     <div className="min-w-0">
                       <p className="line-clamp-2 text-sm font-medium text-slate-900">{item.title}</p>
                       <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-slate-600">{blogListPreviewText(item, 120)}</p>
-                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-emerald-700">
+                      <span className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-700">
                         Continue <ArrowRight className="h-3 w-3" />
                       </span>
                     </div>

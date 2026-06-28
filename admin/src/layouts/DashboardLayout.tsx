@@ -24,11 +24,11 @@ export function DashboardLayout() {
   }, [sidebarOpen])
 
   return (
-    <div className="flex min-h-screen min-w-0 flex-row overflow-x-hidden bg-white">
+    <div className="flex min-h-screen min-w-0 flex-row overflow-x-hidden bg-cream">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
         <Header onMenuClick={() => setSidebarOpen(true)} />
-        <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-rectangle p-4 sm:p-6 lg:p-8">
+        <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto bg-cream p-4 sm:p-6 lg:p-8">
           <Outlet />
         </main>
       </div>

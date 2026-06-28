@@ -74,7 +74,7 @@ export function AboutPage() {
         description={`Discover how ${projectName} honours classical Ayurveda—dosha-aware herbs, shuddhi-tested batches, and honest sourcing—for balanced daily wellness.`}
       />
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-emerald-100 bg-gradient-to-b from-emerald-50 via-white to-white">
+      <section className="relative overflow-hidden border-b border-brand-100 bg-gradient-to-b from-brand-50 via-white to-white">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
           aria-hidden
@@ -84,7 +84,7 @@ export function AboutPage() {
         />
         <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-emerald-800">Ayurveda &amp; botanicals</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand-800">Ayurveda &amp; botanicals</p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               Living Ayurveda for balance in body and mind
             </h1>
@@ -95,15 +95,15 @@ export function AboutPage() {
             </p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
-                to="/products"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-800 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                to="/blogs"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-brand-950 shadow-sm transition hover:bg-gold-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-500/30 focus-visible:ring-offset-2"
               >
-                Shop products
+                Read our blog
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-emerald-200 bg-white px-6 py-3 text-sm font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                className="inline-flex items-center justify-center rounded-full border border-brand-200 bg-white px-6 py-3 text-sm font-semibold text-brand-900 shadow-sm transition hover:border-brand-300 hover:bg-brand-50/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
               >
                 Contact us
               </Link>
@@ -117,7 +117,7 @@ export function AboutPage() {
         <section className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
           <article className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="absolute right-4 top-4 opacity-[0.07]" aria-hidden>
-              <Leaf className="h-24 w-24 text-emerald-600" />
+              <Leaf className="h-24 w-24 text-brand-600" />
             </div>
             <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">Our vision</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -128,7 +128,7 @@ export function AboutPage() {
           </article>
           <article className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <div className="absolute right-4 top-4 opacity-[0.07]" aria-hidden>
-              <ShieldCheck className="h-24 w-24 text-emerald-600" />
+              <ShieldCheck className="h-24 w-24 text-brand-600" />
             </div>
             <h2 className="text-lg font-semibold text-slate-900 sm:text-xl">What we stand for</h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -152,9 +152,9 @@ export function AboutPage() {
             {QUALITY_PILLARS.map(({ title, text, Icon }) => (
               <li
                 key={title}
-                className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-200 hover:shadow-md"
+                className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-brand-200 hover:shadow-md"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800 ring-1 ring-emerald-100">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-800 ring-1 ring-brand-100">
                   <Icon className="h-5 w-5 shrink-0" aria-hidden />
                 </span>
                 <h3 className="mt-4 text-base font-semibold text-slate-900">{title}</h3>
@@ -165,9 +165,9 @@ export function AboutPage() {
         </section>
 
         {/* Ayurveda roots */}
-        <section className="mt-12 rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/90 to-white px-6 py-8 sm:mt-16 sm:px-10 sm:py-10">
+        <section className="mt-12 rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50/90 to-white px-6 py-8 sm:mt-16 sm:px-10 sm:py-10">
           <h2 className="text-xl font-semibold text-slate-900 sm:text-2xl">Why Ayurveda guides us</h2>
-          <blockquote className="mt-4 border-l-4 border-emerald-600 pl-5 text-sm italic leading-relaxed text-slate-700 sm:text-base">
+          <blockquote className="mt-4 border-l-4 border-brand-600 pl-5 text-sm italic leading-relaxed text-slate-700 sm:text-base">
             {projectName} began with a wish to protect what is precious in our tradition: slow-formulated botanicals,
             respectful sourcing, and guidance that honours vaidya wisdom—without diluting it for passing fads.
           </blockquote>
@@ -195,13 +195,13 @@ export function AboutPage() {
                 className="flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm"
               >
                 <div
-                  className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-emerald-700 to-emerald-900 text-lg font-semibold text-white shadow-inner ring-4 ring-emerald-50"
+                  className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-brand-700 to-brand-900 text-lg font-semibold text-white shadow-inner ring-4 ring-brand-50"
                   aria-hidden
                 >
                   {initials(person.name)}
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-slate-900">{person.name}</h3>
-                <p className="mt-1 text-sm font-medium text-emerald-800">{person.role}</p>
+                <p className="mt-1 text-sm font-medium text-brand-800">{person.role}</p>
                 <p className="mt-3 text-left text-sm leading-relaxed text-slate-600">{person.text}</p>
               </li>
             ))}
@@ -210,17 +210,17 @@ export function AboutPage() {
 
         {/* Bottom CTA */}
         <section className="mt-12 sm:mt-16">
-          <div className="rounded-2xl bg-emerald-900 px-6 py-10 text-center sm:px-10 sm:py-12">
+          <div className="rounded-2xl bg-brand-900 px-6 py-10 text-center sm:px-10 sm:py-12">
             <h2 className="text-xl font-semibold text-white sm:text-2xl">Begin or deepen your Ayurvedic path</h2>
-            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-emerald-100 sm:text-base">
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-brand-100 sm:text-base">
               Explore herbs, oils, and blends chosen to nourish agni, steady the mind, and support the seasons—always
               with the transparency this science of life deserves.
             </p>
             <Link
-              to="/products"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-emerald-900 shadow-sm transition hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-emerald-900"
+              to="/contact"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-900 shadow-sm transition hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
             >
-              View all products
+              Get in touch
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>

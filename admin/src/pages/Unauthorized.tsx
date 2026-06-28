@@ -5,7 +5,7 @@ export function Unauthorized() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10 bg-[#E0F2F7] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10 bg-cream overflow-x-hidden">
       <div className="w-full max-w-xl rounded-[18px] border border-border bg-white p-6 sm:p-8 space-y-4">
         <h1 className="text-xl sm:text-2xl font-bold text-primary">Access Denied</h1>
         <p className="text-sm sm:text-base text-text-secondary">

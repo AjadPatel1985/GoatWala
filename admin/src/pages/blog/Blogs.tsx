@@ -282,7 +282,7 @@ export function Blogs() {
                     <span
                       className={cn(
                         "inline-flex rounded-full px-2 py-0.5 text-xs font-medium",
-                        p.isPublished ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700",
+                        p.isPublished ? "bg-agro-100 text-agro-800" : "bg-slate-200 text-slate-700",
                       )}
                     >
                       {p.isPublished ? "Yes" : "No"}
@@ -425,9 +425,9 @@ export function Blogs() {
                               <span
                                 className={cn(
                                   "inline-flex rounded-full px-2 py-0.5 text-xs font-medium capitalize",
-                                  c.status === "approved" && "bg-emerald-100 text-emerald-800",
+                                  c.status === "approved" && "bg-agro-100 text-agro-800",
                                   c.status === "hidden" && "bg-slate-200 text-slate-700",
-                                  c.status === "pending" && "bg-amber-100 text-amber-900",
+                                  c.status === "pending" && "bg-gold-100 text-gold-900",
                                   c.status === "rejected" && "bg-red-100 text-red-800",
                                   !["approved", "hidden", "pending", "rejected"].includes(c.status) &&
                                     "bg-slate-100 text-slate-700",
@@ -452,8 +452,8 @@ export function Blogs() {
                                     }
                                     onClick={() => void toggleCommentSiteVisibility(c)}
                                     className={cn(
-                                      "relative h-7 w-12 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
-                                      c.status === "approved" ? "bg-emerald-500" : "bg-slate-300",
+                                      "relative h-7 w-12 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-agro-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
+                                      c.status === "approved" ? "bg-agro-500" : "bg-slate-300",
                                       busy && "cursor-wait opacity-60",
                                     )}
                                   >
@@ -469,7 +469,7 @@ export function Blogs() {
                                     className={cn(
                                       "text-[10px] font-medium uppercase tracking-wide sm:text-xs",
                                       c.status === "approved"
-                                        ? "text-emerald-700"
+                                        ? "text-agro-700"
                                         : "text-red-600",
                                     )}
                                   >

@@ -10,8 +10,8 @@ export function ShippingPage() {
         description="Shipping, dispatch, and delivery information for orders placed on DeepaHerbal."
       />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
-        <header className="mb-8 border-b border-emerald-200/80 pb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-emerald-900 sm:text-3xl">Shipping Policy</h1>
+        <header className="mb-8 border-b border-brand-200/80 pb-6">
+          <h1 className="text-2xl font-bold tracking-tight text-brand-900 sm:text-3xl">Shipping Policy</h1>
           <p className="mt-2 text-sm text-slate-600">
             How we pack, dispatch, and deliver Ayurvedic and wellness products ordered through our online store.
           </p>
@@ -91,7 +91,7 @@ export function ShippingPage() {
               the package and products. We will work with you on replacement or refund in line with our{" "}
               <Link
                 to="/returns"
-                className="font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900"
+                className="font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-brand-900"
               >
                 Return Policy
               </Link>{" "}
@@ -105,7 +105,7 @@ export function ShippingPage() {
               For shipping questions, reach us through{" "}
               <Link
                 to="/contact"
-                className="font-medium text-emerald-800 underline decoration-emerald-300 underline-offset-2 hover:text-emerald-900"
+                className="font-medium text-brand-800 underline decoration-brand-300 underline-offset-2 hover:text-brand-900"
               >
                 Contact Us
               </Link>

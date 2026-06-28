@@ -1,0 +1,1 @@
+export { HeroSlides } from "./HeroSlides";

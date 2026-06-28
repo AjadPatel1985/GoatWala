@@ -74,14 +74,14 @@ export function ResetPassword() {
         title="Reset password"
         subtitle="Set a new password for your account."
         footer={
-          <Link to="/login" className="font-semibold text-emerald-800 hover:underline">
+          <Link to="/login" className="font-semibold text-brand-800 hover:underline">
             Back to sign in
           </Link>
         }
       >
         <form noValidate onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
           {!initialToken ? (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            <div className="rounded-lg border border-gold-200 bg-gold-50 px-3 py-2 text-sm text-gold-800">
               Reset token is missing in URL. Please open reset link from your email.
             </div>
           ) : null}
@@ -138,7 +138,7 @@ export function ResetPassword() {
           <button
             type="submit"
             disabled={pending || !initialToken}
-            className="w-full rounded-lg bg-emerald-700 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 disabled:opacity-60"
+            className="w-full rounded-lg bg-gold-500 py-3 text-sm font-semibold shadow-sm hover:bg-gold-600 text-brand-950 disabled:opacity-60"
           >
             {pending ? "Resetting..." : "Reset password"}
           </button>

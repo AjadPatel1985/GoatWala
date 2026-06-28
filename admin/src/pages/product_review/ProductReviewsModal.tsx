@@ -129,7 +129,7 @@ export function ProductReviewsModal({ open, product, onClose }: ProductReviewsMo
                       <p className="truncate text-sm font-semibold text-slate-900">
                         {r.user?.name || "Anonymous"}
                       </p>
-                      <div className="mt-0.5 flex items-center gap-1 text-amber-500">
+                      <div className="mt-0.5 flex items-center gap-1 text-gold-500">
                         {stars.map((s) => (
                           <Star key={s} className={`h-4 w-4 ${s <= rating ? "fill-current" : ""}`} />
                         ))}

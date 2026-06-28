@@ -227,9 +227,9 @@ export function Contacts() {
                         c.status === "closed"
                           ? "bg-slate-200 text-slate-700"
                           : c.status === "replied"
-                            ? "bg-emerald-100 text-emerald-800"
+                            ? "bg-agro-100 text-agro-800"
                             : c.status === "read"
-                              ? "bg-amber-100 text-amber-800"
+                              ? "bg-gold-100 text-gold-800"
                               : "bg-sky-100 text-sky-800",
                       )}
                     >
